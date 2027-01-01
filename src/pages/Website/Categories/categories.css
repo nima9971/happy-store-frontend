@@ -1,0 +1,178 @@
+/* Base Section */
+.categories-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.categories-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.categories-header h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 12px 0;
+  letter-spacing: -1px;
+}
+
+.categories-header p {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Grid */
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* --- THE PREMIUM CARD --- */
+.premium-card {
+  position: relative;
+  height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #111;
+  /* Deep shadow for 3D depth */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slow, luxurious zoom transition */
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+/* The Gradient - Darker at the bottom to hide the API text */
+.card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.8) 80%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  transition: opacity 0.6s ease;
+}
+
+/* Content Layout */
+.card-content {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Top Badge */
+.card-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.product-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Bottom Content */
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-title {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Action Button */
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px 8px 8px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.4s ease;
+}
+
+.card-action span {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.arrow-circle {
+  width: 32px;
+  height: 32px;
+  background-color: #fff;
+  color: #111;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.4s ease;
+}
+
+/* --- HOVER EFFECTS --- */
+.premium-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.premium-card:hover .card-img {
+  transform: scale(1.1); /* Slow image zoom */
+  filter: brightness(1.1); /* Image gets brighter */
+}
+
+.premium-card:hover .card-gradient {
+  opacity: 0.9;
+}
+
+/* Slide the action button slightly and turn it blue */
+.premium-card:hover .card-action {
+  background: #1da1f2; /* Brand Blue */
+  border-color: #1da1f2;
+}
+
+.premium-card:hover .arrow-circle {
+  transform: translateX(4px); /* Arrow slides right */
+  color: #1da1f2;
+}

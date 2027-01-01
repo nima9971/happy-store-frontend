@@ -1,0 +1,75 @@
+/* =========================================================
+   Glassmorphism skeleton — matches .dashboard-right panel
+   ========================================================= */
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes skeleton-row-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.skeleton-table {
+  width: 100%;
+}
+
+.skeleton-row {
+  opacity: 0;
+  animation: skeleton-row-fade-in 0.35s ease forwards;
+}
+
+/* Shared shimmer for all shapes */
+.skeleton-bar,
+.skeleton-avatar,
+.skeleton-square {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-sizing: border-box;
+}
+
+/* Text rows */
+.skeleton-bar {
+  height: 14px;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.skeleton-bar--sm {
+  width: 40%;
+}
+
+/* Header skeleton — a bit more subdued so it reads as "label" */
+.skeleton-bar--header {
+  height: 11px;
+  width: 60%;
+  opacity: 0.55;
+}
+
+/* Image column */
+.skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+}
+
+/* Action column — two icon-sized squares */
+.skeleton-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.skeleton-square {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}

@@ -1,0 +1,151 @@
+.users {
+    width: 100%;
+    height: 100%;
+}
+
+.users-container {
+    width: 100%;
+    overflow-x: auto; /* Allows horizontal scrolling on small screens */
+}
+
+/* --- The Table --- */
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e0e0e0; /* Light grey text to match the glass theme */
+    font-size: 15px;
+}
+
+/* --- Table Header --- */
+.users-table th {
+    text-align: left;
+    padding: 16px;
+    font-weight: 500;
+    color: #a0a5b0; /* Muted text for headers */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle glass border */
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* --- Table Cells --- */
+.users-table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Very subtle row border */
+}
+
+/* --- Row Hover Effect --- */
+.users-table tbody tr {
+    transition: background 0.3s ease;
+}
+
+.users-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05); /* Soft highlight on hover */
+}
+
+/* --- Action Buttons --- */
+.action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-right: 8px;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Specific Delete Button Style (Red Tint) --- */
+.action-btn.delete {
+    background: rgba(255, 77, 77, 0.1);
+    border-color: rgba(255, 77, 77, 0.3);
+    color: #ff4d4d;
+    margin-right: 0;
+}
+
+.action-btn.delete:hover {
+    background: rgba(255, 77, 77, 0.2);
+    border-color: rgba(255, 77, 77, 0.5);
+}
+
+/* --- Optional: Custom Scrollbar for the Table Container --- */
+.users-container::-webkit-scrollbar {
+    height: 8px;
+}
+.users-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.users-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* The Wrapper */
+.glass-search {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  width: 160px; /* Default size */
+  padding: 0 16px;
+  
+  /* Glassmorphism matching your dashboard */
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  cursor: text;
+  /* Smoothly animate the width, border, and shadow */
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+/* The Expansion Effect on Click/Focus */
+.glass-search:focus-within {
+  width: 280px; /* Expands when clicked */
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(99, 179, 255, 0.6); /* Your accent color */
+  box-shadow: 0 0 15px rgba(99, 179, 255, 0.25);
+}
+
+/* The "Search" Text */
+.glass-search .search-text {
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 500;
+  margin-right: 10px;
+  opacity: 0.7;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Fade out the word "Search" slightly when expanded to give room to type */
+.glass-search:focus-within .search-text {
+  opacity: 0.4;
+}
+
+/* The Input Field */
+.glass-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.glass-search input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}

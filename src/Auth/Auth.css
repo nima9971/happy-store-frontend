@@ -1,0 +1,243 @@
+
+.parent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8f9fb;
+}
+
+.container {
+  width: min(1120px, 100%);
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eceef2;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(30, 42, 70, 0.08);
+}
+
+/* Left side */
+.left-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 72px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 75% 48%,
+      transparent 0 18%,
+      rgba(220, 224, 232, 0.22) 18.3% 18.7%,
+      transparent 19% 24%,
+      rgba(220, 224, 232, 0.18) 24.3% 24.7%,
+      transparent 25% 31%,
+      rgba(220, 224, 232, 0.16) 31.3% 31.7%,
+      transparent 32% 39%,
+      rgba(220, 224, 232, 0.14) 39.3% 39.7%,
+      transparent 40%
+    ),
+    #ffffff;
+}
+
+.left-container::before {
+  content: "";
+  position: absolute;
+  width: 580px;
+  height: 780px;
+  top: -80px;
+  right: -190px;
+  opacity: 0.45;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0 18px,
+    #e9ebef 19px 20px,
+    transparent 21px 38px
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 30%,
+    black 80%,
+    transparent 100%
+  );
+}
+
+.left-header,
+.left-container > span {
+  position: relative;
+  z-index: 1;
+}
+
+.left-header {
+  max-width: 430px;
+  margin: 0 0 32px;
+  font-size: clamp(2.4rem, 4vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.07em;
+  font-weight: 700;
+}
+
+.left-container > span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 9px 0;
+  color: #25272b;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.left-container svg {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: #2fba6c;
+}
+
+/* Right side */
+.Right-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 74px 76px;
+  background: #fff;
+  border-left: 1px solid #eef0f3;
+}
+
+.right-header {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.Right-container > span {
+  margin-bottom: 32px;
+  color: #9da2ad;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  margin: 0 0 8px;
+  color: #727985;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 18px;
+  padding: 0 14px;
+  border: 1px solid #e3e6eb;
+  border-radius: 8px;
+  outline: none;
+  color: #24262b;
+  background: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+form input:hover {
+  border-color: #cdd2db;
+}
+
+form input:focus {
+  border-color: #367cf4;
+  box-shadow: 0 0 0 3px rgba(54, 124, 244, 0.14);
+}
+
+form input::placeholder {
+  color: #b2b6be;
+}
+
+form button {
+  height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  background: #367cf4;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+form button:hover {
+  background: #246bea;
+  box-shadow: 0 8px 18px rgba(54, 124, 244, 0.22);
+}
+
+form button:active {
+  transform: translateY(1px);
+}
+
+/* Responsive layout */
+@media (max-width: 800px) {
+  .parent {
+    padding: 16px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .left-container {
+    min-height: 430px;
+    padding: 56px 36px;
+  }
+
+  .left-header {
+    font-size: clamp(2.3rem, 9vw, 3.6rem);
+  }
+
+  .Right-container {
+    padding: 52px 36px 60px;
+    border-top: 1px solid #eef0f3;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .left-container,
+  .Right-container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .left-container {
+    min-height: 380px;
+  }
+
+  .left-container > span {
+    font-size: 0.9rem;
+  }
+
+  .right-header {
+    font-size: 1.7rem;
+  }
+}

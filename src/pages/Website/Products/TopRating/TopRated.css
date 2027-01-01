@@ -1,0 +1,255 @@
+/* =========================================
+   TOP RATED SECTION (Container & Header)
+   ========================================= */
+.top-rated-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.top-rated-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+
+.top-rated-header h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* The Show More Pill Button */
+.show-more-btn {
+  color: #1da1f2; /* Brand Blue */
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(29, 161, 242, 0.08);
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+.show-more-btn:hover {
+  color: #fff;
+  background: #1da1f2;
+  gap: 12px; /* Arrow slides right */
+  box-shadow: 0 4px 15px rgba(29, 161, 242, 0.3);
+}
+
+/* =========================================
+   BENTO BOX GRID LAYOUT
+   ========================================= */
+.bento-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* Left (Hero) is wider than Right (List) */
+  gap: 24px;
+  height: 600px; /* Fixed height for perfect alignment */
+}
+
+/* If there is only 1 product in total, expand it to full width */
+.bento-layout.single-layout {
+  grid-template-columns: 1fr;
+}
+
+/* =========================================
+   SHARED CARD STYLES (Hero & Mini Cards)
+   ========================================= */
+.bento-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  text-decoration: none;
+  background-color: #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The dark gradient that makes the white text readable */
+.bento-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.bento-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.bento-price {
+  color: #1da1f2; /* Brand Blue */
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+}
+
+/* =========================================
+   LEFT SIDE: HERO CARD (The #1 Product)
+   ========================================= */
+.hero-card .bento-content {
+  padding: 32px;
+}
+
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f1c40f; /* Gold */
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.hero-title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   RIGHT SIDE: FLEX LIST (The next 1-4 products)
+   ========================================= */
+.mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+/* This makes the mini cards share the height equally regardless of how many there are */
+.mini-card {
+  flex: 1; 
+  min-height: 0; /* Prevents flexbox overflow bugs */
+}
+
+.mini-card .bento-content {
+  padding: 20px;
+}
+
+.mini-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.mini-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating-text {
+  color: #f1c40f; /* Gold */
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-card .bento-price {
+  font-size: 16px;
+}
+
+/* =========================================
+   HOVER EFFECTS
+   ========================================= */
+.bento-card:hover .bento-img {
+  transform: scale(1.08); /* Smooth cinematic zoom */
+}
+
+.bento-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   ========================================= */
+@media (max-width: 1024px) {
+  .bento-layout {
+    grid-template-columns: 1fr; /* Stack them vertically */
+    height: auto;
+  }
+  
+  .hero-card {
+    height: 450px;
+  }
+  
+  .mini-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2x2 grid on tablet */
+    height: auto;
+  }
+  
+  .mini-card {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-rated-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .top-rated-header h2 {
+    font-size: 26px;
+  }
+  
+  .hero-card {
+    height: 400px;
+  }
+  
+  .hero-title {
+    font-size: 24px;
+  }
+  
+  .mini-list {
+    grid-template-columns: 1fr; /* 1 column on mobile */
+  }
+}

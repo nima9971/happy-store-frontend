@@ -1,0 +1,91 @@
+/* =========================================
+   1. THE OUTER WRAPPER (Holds Title & Box)
+   ========================================= */
+.latest-section-wrapper {
+  max-width: 1200px;
+  margin: 80px auto; /* Centers the whole section on the page */
+  padding: 0 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* =========================================
+   2. THE TITLE
+   ========================================= */
+.latest-header {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.5px;
+  
+  /* This makes sure it aligns with the left edge of the box below */
+  padding-left: 40px; 
+}
+
+.divider {
+  width: 100%;
+  height: 450px; /* Adjust this value to make it taller or shorter */
+  margin: 50px 0; /* Adds space above and below the divider */
+  position: relative;
+  overflow: hidden;
+  
+  /* Optional: Adds a subtle background color while the image loads */
+  background-color: #f3f4f6; 
+}
+
+.divider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  object-position: center;
+  display: block;
+}
+
+
+.divider-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.divider-text button {
+  /* Base Glass Style */
+  background-color: rgba(255, 255, 255, 0.05); /* Very faint white */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  /* White border for the glass edge */
+  border: 1px solid rgba(255, 255, 255, 0.4); 
+  color: #ffffff;
+  
+  padding: 16px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 40px; /* Pill shape */
+  cursor: pointer;
+  
+  /* Smooth, buttery animation */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* The Hover Animation */
+.divider-text button:hover {
+  background-color: #1da1f2; /* Happy Shop Blue */
+  border-color: #1da1f2;
+  color: #ffffff;
+  
+  /* Lifts the button and adds a blue glow */
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(29, 161, 242, 0.4);
+}
+
+/* The Click Animation */
+.divider-text button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(29, 161, 242, 0.2);
+}
